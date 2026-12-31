@@ -979,10 +979,11 @@ mod tests {
         });
         let obj: Retained<DeriveDebug> = unsafe { msg_send![super(obj), init] };
 
+        let cls = DeriveDebug::class();
         let expected = if cfg!(debug_assertions) {
-            format!("DeriveDebug {{ super: <TestDeriveDebug: {obj:p}>, ivar1: 42, ivar2: 43 }}")
+            format!("DeriveDebug {{ super: <{cls}: {obj:p}>, ivar1: 42, ivar2: 43 }}")
         } else {
-            format!("DeriveDebug {{ super: <TestDeriveDebug: {obj:p}>, ivar1: 42 }}")
+            format!("DeriveDebug {{ super: <{cls}: {obj:p}>, ivar1: 42 }}")
         };
         assert_eq!(format!("{obj:?}"), expected);
     }

@@ -53,6 +53,10 @@ relax-void-encoding = []
 # instead of `UInt`.
 relax-sign-encoding = []
 
+# Give all classes from `define_class!` a random suffix at runtime, so that
+# several copies of the same code (e.g. in separate audio plugins loaded by
+# one host) each register their own class. This includes classes with an
+# explicit `#[name = "..."]`, so they can't be looked up by that name.
 unique-class-names = ["std"]
 
 # Fully disable debug assertions on invalid encodings.

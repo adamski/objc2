@@ -88,6 +88,9 @@ where
         register_drop_flag::<T>(&mut this.builder, &drop_flag_name);
 
         this.builder.register()
+    } else if cfg!(feature = "unique-class-names") {
+        // Never fall back to an existing class, it may be from another image.
+        class_not_unique(c_name)
     } else {
         // When loading two dynamic libraries that both use a class from some
         // shared (static) Rust library, the dynamic linker will duplicate the

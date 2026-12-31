@@ -136,6 +136,13 @@ pub use self::thunk::*;
 /// If the name is auto-generated, the class will also be allowed to be used
 /// across multiple shared dynamic libraries in the same process.
 ///
+/// With the `"unique-class-names"` Cargo feature, all names, including those
+/// set here, instead get a random suffix at runtime (`"..._<16 hex digits>"`),
+/// so that each copy of the code registers its own class. This is needed when
+/// several dynamic libraries in one process (e.g. audio plugins) may contain
+/// the same class. Such classes can't be looked up by the name set here, e.g.
+/// from `Info.plist`.
+///
 ///
 /// ### `#[derive(...)]`
 ///
@@ -1122,6 +1129,7 @@ mod tests {
     };
 
     #[test]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn named_class_is_registered() {
         define_class!(
             #[unsafe(super(NSObject))]
@@ -1134,6 +1142,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn unnamed_class_is_registered_when_used() {
         define_class!(
             #[unsafe(super(NSObject))]

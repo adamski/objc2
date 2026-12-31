@@ -236,6 +236,10 @@ pub unsafe trait ClassType: Message {
     /// The name of the Objective-C class that this type represents.
     ///
     /// `T::NAME` is the `const` version of `T::class().name()`.
+    ///
+    /// Exception: with the `"unique-class-names"` feature, classes from
+    /// [`define_class!`][crate::define_class] register as `NAME` plus a random
+    /// suffix.
     const NAME: &'static CStr;
 
     /// Get a reference to the Objective-C class that this type represents.

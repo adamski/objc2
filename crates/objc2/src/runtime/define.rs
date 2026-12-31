@@ -212,8 +212,12 @@ impl ClassBuilder {
         Self::with_superclass(name, Some(superclass))
     }
 
-    /// Constructs a [`ClassBuilder`] with the given name and superclass.
-    /// Appends a random suffix to the end of the class name at runtime.
+    /// Constructs a [`ClassBuilder`] with the given superclass, and a name
+    /// made from `base_name` plus a random suffix of the form `_<16 hex>`.
+    ///
+    /// Use this when the same code may be loaded more than once into one
+    /// process (e.g. several plugins that each link their own copy), and
+    /// each copy must register its own class.
     ///
     /// Returns [`None`] if the class couldn't be allocated, or a class with
     /// that name already exist.
@@ -965,7 +969,8 @@ mod tests {
         assert_ne!(obj1, obj2);
 
         // description
-        let expected = format!("Custom {{ super: <TestInheritedNSObjectMethodsWork: {obj1:p}> }}");
+        let cls = Custom::class();
+        let expected = format!("Custom {{ super: <{cls}: {obj1:p}> }}");
         assert_eq!(format!("{obj1:?}"), expected);
 
         // hash
@@ -1131,6 +1136,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn auto_name() {
         define_class!(
             #[unsafe(super(NSObject))]
@@ -1145,5 +1151,25 @@ mod tests {
         let cls = AutoName::class();
         assert_eq!(cls.name().to_str().unwrap(), expected);
         assert_eq!(AutoName::NAME.to_str().unwrap(), expected);
+    }
+
+    #[test]
+    fn test_new_unique() {
+        let base = CStr::from_bytes_with_nul(b"TestNewUnique\0").unwrap();
+        let cls1 = ClassBuilder::new_unique(base, NSObject::class())
+            .unwrap()
+            .register();
+        let cls2 = ClassBuilder::new_unique(base, NSObject::class())
+            .unwrap()
+            .register();
+
+        assert_ne!(cls1, cls2);
+        assert!(AnyClass::get(base).is_none());
+        for cls in [cls1, cls2] {
+            let name = cls.name().to_str().unwrap();
+            let suffix = name.strip_prefix("TestNewUnique_").unwrap();
+            assert_eq!(suffix.len(), 16, "{name}");
+            assert!(suffix.bytes().all(|b| b.is_ascii_hexdigit()), "{name}");
+        }
     }
 }

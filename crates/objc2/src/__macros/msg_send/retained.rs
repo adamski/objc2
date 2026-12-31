@@ -432,6 +432,7 @@ mod tests {
 
     #[test]
     #[should_panic = "failed creating new instance using +[__RcTestObject newReturningNull]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_new_with_null() {
         let _obj: Retained<RcTestObject> =
             unsafe { msg_send![RcTestObject::class(), newReturningNull] };
@@ -439,6 +440,7 @@ mod tests {
 
     #[test]
     #[should_panic = "failed creating new instance using +[__RcTestObject newReturningNull]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_super_new_with_null() {
         let _: Retained<RcTestObject> = unsafe {
             msg_send![
@@ -450,6 +452,7 @@ mod tests {
 
     #[test]
     #[should_panic = "unexpected NULL returned from -[__RcTestObject newMethodOnInstanceNull]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_new_any_with_null() {
         let obj = RcTestObject::new();
         let _obj: Retained<AnyObject> = unsafe { msg_send![&obj, newMethodOnInstanceNull] };
@@ -457,6 +460,7 @@ mod tests {
 
     #[test]
     #[should_panic = "unexpected NULL returned from -[__RcTestObject newMethodOnInstanceNull]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_super_new_any_with_null() {
         let obj = RcTestObject::new();
         let _obj: Retained<AnyObject> =
@@ -708,6 +712,7 @@ mod tests {
 
     #[test]
     #[should_panic = "unexpected NULL returned from -[__RcTestObject methodReturningNull]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_normal_with_null() {
         let obj = RcTestObject::new();
         let _obj: Retained<RcTestObject> = unsafe { msg_send![&obj, methodReturningNull] };
@@ -715,6 +720,7 @@ mod tests {
 
     #[test]
     #[should_panic = "unexpected NULL returned from -[__RcTestObject aMethod:]"]
+    #[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
     fn test_normal_with_param_and_null() {
         let obj = RcTestObject::new();
         let _obj: Retained<RcTestObject> = unsafe { msg_send![&obj, aMethod: false] };

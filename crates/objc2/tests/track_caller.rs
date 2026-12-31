@@ -156,8 +156,8 @@ fn test_retained_unwrap(checker: &PanicChecker) {
     let cls = RcTestObject::class();
     let obj = RcTestObject::new();
 
-    let msg = "failed creating new instance using +[__RcTestObject newReturningNull]";
-    checker.assert_panics(msg, line!() + 1, || {
+    let msg = format!("failed creating new instance using +[{cls} newReturningNull]");
+    checker.assert_panics(&msg, line!() + 1, || {
         let _obj: Retained<RcTestObject> = unsafe { msg_send![cls, newReturningNull] };
     });
 
@@ -182,8 +182,8 @@ fn test_retained_unwrap(checker: &PanicChecker) {
         let _obj: Retained<RcTestObject> = unsafe { msg_send![&obj, copyReturningNull] };
     });
 
-    let msg = "unexpected NULL returned from -[__RcTestObject methodReturningNull]";
-    checker.assert_panics(msg, line!() + 1, || {
+    let msg = format!("unexpected NULL returned from -[{cls} methodReturningNull]");
+    checker.assert_panics(&msg, line!() + 1, || {
         let _obj: Retained<RcTestObject> = unsafe { msg_send![&obj, methodReturningNull] };
     });
 }

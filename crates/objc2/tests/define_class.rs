@@ -578,6 +578,7 @@ fn test_auto_traits() {
 }
 
 #[test]
+#[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
 fn auto_name() {
     define_class!(
         #[unsafe(super(NSObject))]
@@ -591,6 +592,7 @@ fn auto_name() {
 }
 
 #[test]
+#[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
 fn set_name() {
     define_class!(
         #[unsafe(super(NSObject))]
@@ -603,6 +605,7 @@ fn set_name() {
 }
 
 #[test]
+#[cfg_attr(feature = "unique-class-names", ignore = "random class name")]
 fn name_can_be_expr() {
     define_class!(
         #[unsafe(super(NSObject))]

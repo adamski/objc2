@@ -16,6 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 * Added `rc::Weak::empty()`.
 * Added `rc::Weak::copy()`.
 * Added `rc::Weak::store()`.
+* Added `ClassBuilder::new_unique`, which appends a random suffix to the class
+  name.
+* Added `unique-class-names` Cargo feature. With it, all classes from
+  `define_class!`, including those with an explicit name, are registered with a
+  random suffix, so that several copies of the same code in one process (e.g.
+  audio plugins) each get their own class.
 
 ## Changed
 * **BREAKING**: Changed syntax for `define_class!` ivars (instance variables).
